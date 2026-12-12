@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Focus Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, quick, a working tool opened many times a day
+   IDEA: an office key rack: one labelled tag per system, the shortcuts hang beneath
+   PICTURE: the grid of tool tiles itself, each with a drawn icon
+   COLOUR and TYPE: stone ground, white panels, black ink, brick accent; Schibsted Grotesk
+   LAYOUT: modest title, tiles straight away, three columns down to one */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#f1ede7);--mute:light-dark(#5d5852,#a69f96);--line:light-dark(#d3cec7,#38332e);--brick:#c8371e;--brick2:light-dark(#fbe9e4,#3a1d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:var(--mute)}
+.find{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 12px;width:min(320px,100%)}
+.find input{border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;height:44px;width:100%;outline:none}
+.find:focus-within{outline:3px solid var(--brick);outline-offset:2px}
+.guide{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.guide:hover{background:var(--brick);color:#fff}
+kbd{font:600 12px/1 inherit;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:3px 6px}
+</style>
+<header class="top">
+  <div>
+    <h1>Power Focus tools</h1>
+    <p class="sub">Every system in one place. Press a number key to open a tool.</p>
+    <a class="guide" href="https://claude.ai/artifact/6XjyoG1AgWpBATycBVCW1T" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2l2.6 8.6M15.8 7.2l-2.6 8.6M8.5 6h7"/></svg> How it all works</a>
+  </div>
+  <label class="find" for="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Find a tool or shortcut" autocomplete="off"><kbd>/</kbd></label>
+</header>
+
+<style>
+.grid{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,18,16,.12)}
+.main{display:flex;gap:16px;align-items:center;padding:20px;text-decoration:none;min-height:104px}
+.ico{flex:none;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.ico svg{width:34px;height:34px}
+.name{font-size:20px;font-weight:700;line-height:1.2;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.num{font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.what{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.4}
+.host{display:block;font-size:13px;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.links{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 14px;margin-top:auto}
+.links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:var(--brick2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.links a:hover{background:var(--brick);color:#fff}
+.copy{margin-inline-start:auto;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 13px/1 inherit;border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+</style>
+<main class="grid" id="grid" aria-live="polite"></main>
+<p class="foot">Tip: bookmark this page, or add it to your phone's home screen, and it becomes your start page for the whole suite.</p>
+
+<script>
+{
+const I={
+  pfc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
+  ledger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h3"/><path d="M15.5 17.5l1.5 1.5 2.5-3"/></svg>',
+  nexus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3"/><path d="M15 10a3 3 0 0 1 0 4M17.5 8.5a6 6 0 0 1 0 7"/></svg>',
+  desk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg>',
+  site:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M12 4V2.5"/><path d="M3 15h18l-2 4H5z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>'
+};
+const tools=[
+  {id:'nexus',name:'NexusCard',what:'People: contacts, sponsors, deals and field expenses.',url:'https://my-nexus-card-connect.com/',color:'#2f4fb5',links:[['My card','/me'],['Cards','/cards'],['Leads','/leads'],['Expenses','/expenses'],['Quick capture','/capture'],['Sign in','/login']]},
+  {id:'site',name:"Patriot's Plate website",what:'The public site, donations, and the admin inbox.',url:'https://thepatriotsplatefoundation.org/',color:'#1c2a44',links:[['QR','/qr'],['Donate','/donate'],['Board','/board'],['Admin','/admin']]},
+  {id:'pfc',name:'Power Focus',what:'Goals, tasks and team work. Every app sends its action items here.',url:'https://power-focus-center.base44.app/',color:'#c8371e',links:[['My tasks','/my-tasks'],['Goals','/goals'],['Board','/board'],['Connected apps','/Teams'],['Sign in','/login']]},
+  {id:'ledger',name:'PPF Ledger',what:'Gifts, pledges, expenses, receipts and the books.',url:'https://ledger-plate-pulse.base44.app/',color:'#1f6f4a',links:[['Donations','/donations'],['Expenses','/expenses'],['Approvals','/approvals'],['Reports','/reports'],['Sign in','/login']]},
+  {id:'desk',name:'PulseDesk',what:'The help desk: every question and issue, as a ticket.',url:'https://pulse-desk-copy-4c1d78db.base44.app/',color:'#7a3fb0',links:[['Tickets','/Tickets'],['Knowledge base','/KnowledgeBase'],['Sign in','/login']]},
+  {id:'mail',name:'Zoho Mail',what:'Foundation email. Opens the Zoho sign-in.',url:'https://mail.zoho.com/',color:'#d68a00',links:[['Sign in','https://accounts.zoho.com/signin?servicename=VirtualOffice']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const abs=(t,p)=>p.startsWith('http')?p:t.url.replace(/\/$/,'')+p;
+const grid=document.getElementById('grid');
+const q=document.getElementById('q');
+function render(){
+  const term=q.value.trim().toLowerCase();
+  const shown=tools.map((t,i)=>({t,i})).filter(({t})=>!term||[t.name,t.what,t.url,...t.links.map(l=>l[0])].join(' ').toLowerCase().includes(term));
+  grid.innerHTML=shown.length?shown.map(({t,i})=>`
+  <article class="card">
+    <a class="main" href="${esc(t.url)}" target="_blank" rel="noopener">
+      <span class="ico" style="background:${t.color}">${I[t.id]}</span>
+      <span><span class="name">${esc(t.name)} <span class="num" aria-label="Shortcut key ${i+1}">${i+1}</span></span>
+      <span class="what">${esc(t.what)}</span><span class="host">${esc(new URL(t.url).host)}</span></span>
+    </a>
+    <div class="links">${t.links.map(([n,p])=>`<a href="${esc(abs(t,p))}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}
+      <button class="copy" type="button" data-url="${esc(t.url)}">Copy link</button></div>
+  </article>`).join(''):'<p class="empty">No tool matches that. Try "tasks", "tickets" or "mail".</p>';
+}
+grid.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Copied';}catch{b.textContent=b.dataset.url;}
+  setTimeout(()=>{b.textContent='Copy link'},1800);
+});
+q.addEventListener('input',render);
+document.addEventListener('keydown',e=>{
+  if(e.target===q){if(e.key==='Escape'){q.value='';render();q.blur();}return;}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();q.focus();return;}
+  const n=Number(e.key);
+  if(n>=1&&n<=tools.length){const a=[...grid.querySelectorAll('.main')].find(x=>x.querySelector('.num')?.textContent==String(n));if(a)a.click();}
+});
+render();
+}
+</script>
+</body>
+</html>
